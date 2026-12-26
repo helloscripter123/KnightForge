@@ -60,6 +60,16 @@ run\LightTouchEmu.exe --autostart
 
 или просто `run\LightTouchEmu.exe` и нажмите старт в окне.
 
+### Подготовка устройства из своего IPSW
+
+Прошивка в репозиторий не входит и не может входить: IPSW iPhone 5 весит ~1,9 ГБ, NAND — ~17 ГБ, а GitHub отклоняет файлы больше 100 МБ и не предназначен для перепубликации прошивок Apple. Каждый пользователь готовит телефон из **своего** IPSW:
+
+1. Скачайте IPSW **iPhone5,2, iOS 10.3.4 (14G61)** с серверов Apple (или через ipsw.me) и положите его как `D:\KimiData\iphone5-10.3.4.ipsw`.
+2. Возьмите полный пакет (Release): `run\firmwarekit.exe`, `run\LightTouchDevice.exe`, `run\qemu-arm.dll`, `run\guest-tools\`, `real\LightTouchMac\...\firmware-catalog.json`.
+3. Запустите `tools\run_create.ps1` — скрипт вызывает `firmwarekit.exe create --ipsw ... --out D:\KimiData\device` и готовит расшифрованные NAND и `kboot.bin`. Пути в скрипте (`D:\KimiData`, `D:\Swift`, `D:\msys64`) при необходимости поправьте под свою машину.
+4. Создайте экземпляр: скопируйте содержимое `D:\KimiData\device\` (папка `nand`, `kboot.bin`, `device.lock.json` и др.) в `D:\KimiData\instances\n42ap-14G61\`. Для разреженного NAND копируйте с сохранением sparse (см. `tools\compact_sparse.exe` / `tools\compact_live.ps1`), иначе образ займёт все 17 ГБ.
+5. Запустите `run\LightTouchEmu.exe --autostart`. При первом запуске хост сам создаст патченую копию `kboot-patched.bin` (5 патчей, оригинальный `kboot.bin` не изменяется).
+
 ### Флаги командной строки
 
 | Флаг | Назначение |
