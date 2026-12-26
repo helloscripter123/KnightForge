@@ -1,0 +1,40 @@
+# Apple firmware / device data - never publish
+*.ipsw
+instances/
+cache/
+device/
+real/
+daimon-share/
+daimon-bundle/
+_deps/
+kimi/
+temp/
+build/
+
+# Build output / engine binaries (publish in Releases, not in git)
+run/*
+!run/assets/
+!run/ipa-tools/
+run/assets/fonts/
+run/assets/afc2/
+tools/*
+!tools/build_host.cmd
+!tools/build_apk.py
+!tools/run_create.ps1
+!tools/build_jailbreak_payload.py
+!tools/make_knightforge_splash.py
+!tools/make_knightforge_wallpaper.py
+!tools/make_afc2_assets.py
+!tools/make_apk_icon.py
+!tools/build_qemu.sh
+
+# Logs / build leftovers
+*.log
+*.obj
+*.pdb
+*.ilk
+__pycache__/
+
+# Signing keys
+*.keystore
+*.jks
